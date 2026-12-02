@@ -147,22 +147,24 @@ module.exports = {
     //
     // Lift it only on the owner's say-so, by putting the plain name back.
     {
-      commitMessageSuffix: '[probe automerge={{automerge}}]',
       force: {
         automerge: false,
+        commitMessageSuffix: '[probe automerge={{automerge}}]',
       },
       repository: 'kanso-labs/brand',
     },
     'kanso-labs/daily',
     'kanso-labs/daily-core',
-    {
-      commitMessageSuffix: '[probe automerge={{automerge}}]',
-      repository: 'kanso-labs/design',
-    },
+    'kanso-labs/design',
     'kanso-labs/docs',
     'kanso-labs/home-assistant-applications',
     'kanso-labs/home-assistant-robot-vacuum-map',
-    'kanso-labs/kanso-labs.github.io',
+    {
+      force: {
+        commitMessageSuffix: '[probe automerge={{automerge}}]',
+      },
+      repository: 'kanso-labs/kanso-labs.github.io',
+    },
     'kanso-labs/kanso-ui',
     'kanso-labs/kanso-ui-core',
     'kanso-labs/react-native-daily',
