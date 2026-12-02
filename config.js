@@ -147,6 +147,7 @@ module.exports = {
     //
     // Lift it only on the owner's say-so, by putting the plain name back.
     {
+      commitMessageSuffix: '[probe automerge={{automerge}}]',
       force: {
         automerge: false,
       },
@@ -154,7 +155,10 @@ module.exports = {
     },
     'kanso-labs/daily',
     'kanso-labs/daily-core',
-    'kanso-labs/design',
+    {
+      commitMessageSuffix: '[probe automerge={{automerge}}]',
+      repository: 'kanso-labs/design',
+    },
     'kanso-labs/docs',
     'kanso-labs/home-assistant-applications',
     'kanso-labs/home-assistant-robot-vacuum-map',
