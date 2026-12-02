@@ -134,8 +134,8 @@ Currently managed:
 - `kanso-labs/actions` — the shared workflows and actions; listing it is
   also what keeps its own self-reference current
 - `kanso-labs/actions-runners` — the organization's self-hosted runners
-- `kanso-labs/brand` — the brand.kansolabs.org brand site; nothing automerges,
-  because every commit there waits for the owner's approval
+- `kanso-labs/brand` — the brand's assets, shown at design.kansolabs.org/brand;
+  nothing automerges, because every commit there waits for the owner's approval
 - `kanso-labs/daily`
 - `kanso-labs/daily-core`
 - `kanso-labs/design` — the design.kansolabs.org design system site
