@@ -149,7 +149,6 @@ module.exports = {
     {
       force: {
         automerge: false,
-        commitMessageSuffix: '[probe automerge={{automerge}}]',
       },
       repository: 'kanso-labs/brand',
     },
@@ -159,12 +158,7 @@ module.exports = {
     'kanso-labs/docs',
     'kanso-labs/home-assistant-applications',
     'kanso-labs/home-assistant-robot-vacuum-map',
-    {
-      force: {
-        commitMessageSuffix: '[probe automerge={{automerge}}]',
-      },
-      repository: 'kanso-labs/kanso-labs.github.io',
-    },
+    'kanso-labs/kanso-labs.github.io',
     'kanso-labs/kanso-ui',
     'kanso-labs/kanso-ui-core',
     'kanso-labs/react-native-daily',
