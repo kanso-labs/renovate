@@ -82,7 +82,9 @@ jobs:
       # could read as a workflow command of its own; nothing that fails it is
       # ever echoed. The list is read with sed rather than by loading
       # config.js, so the check needs nothing the runner might not have; a
-      # list it cannot parse comes back empty and fails closed.
+      # list it cannot parse comes back empty and fails closed. It takes a
+      # plain entry's name and an object entry's `repository:` line, which is
+      # how kanso-labs/brand carries the settings that apply to it alone.
       #
       # It is the list on the ref being run, which is main unless the dispatch
       # names another. That makes it a guard on what a caller passes, such as
@@ -108,7 +110,7 @@ jobs:
             exit 1
           fi
 
-          listed=$(sed -n "/^  repositories: \[/,/^  \],/s/^    '\([^']*\)',\$/\1/p" config.js)
+          listed=$(sed -n "/^  repositories: \[/,/^  \],/{s/^    '\([^']*\)',\$/\1/p;s/^      repository: '\([^']*\)',\$/\1/p;}" config.js)
           if [[ -z "${listed}" ]]; then
             echo "::error::Could not read the repositories list in config.js, so \"${REQUESTED}\" cannot be checked against it."
             exit 1
@@ -168,10 +170,15 @@ jobs:
           # GH_ because GitHub refuses one that starts GITHUB_. Unset, it
           # resolves to an empty string and config.js adds no rule.
           RENOVATE_PACKAGES_TOKEN: ${{ secrets.GH_PACKAGES_TOKEN }}
-          # Replaces the repositories list in config.js with the one repository
-          # the step above accepted, the way the dry run in validate.yaml
-          # narrows itself to this repository. Taken from that step's output
-          # rather than from the input, so only a checked name can reach it.
-          # Empty when no repository was requested, and Renovate skips empty
-          # environment variables, so config.js's list stands.
-          RENOVATE_REPOSITORIES: ${{ steps.scope.outputs.repository }}
+          # Narrows the repositories list in config.js to the one repository
+          # the step above accepted. config.js filters its own list by it,
+          # rather than this setting RENOVATE_REPOSITORIES the way validate.yaml
+          # does, because that variable replaces the list with a bare name and
+          # drops whatever an object entry carries: kanso-labs/brand's entry
+          # is what keeps it from automerging. The name says neither GITHUB nor
+          # a datasource, so Renovate does not read it as a host rule, and it
+          # is no Renovate option either. Taken from that step's output rather
+          # than from the input, so only a checked name can reach it. Empty
+          # when no repository was requested, and config.js leaves the list
+          # whole.
+          RENOVATE_ONLY_REPOSITORY: ${{ steps.scope.outputs.repository }}
