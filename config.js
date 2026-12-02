@@ -178,3 +178,30 @@ module.exports = {
   requireConfig: 'optional',
   timezone: 'America/Sao_Paulo',
 };
+
+// A run narrowed to one repository, as renovate.yaml's `repository` input and
+// the `@renovate` comment commands ask for, keeps that repository's entry
+// rather than replacing the list. Setting RENOVATE_REPOSITORIES would replace
+// it with a bare name, and a bare name carries none of the settings an object
+// entry holds: kanso-labs/brand, narrowed that way, would lose the `force` that
+// keeps it from automerging, on exactly the runs its own comment commands
+// start. So renovate.yaml hands over the name it checked, and the list filters
+// itself here.
+//
+// The list above stays a literal, because renovate.yaml reads it as text.
+// A name that matches nothing stops the run instead of running none: the
+// workflow has already checked it against the same list, so an empty result
+// means the two have drifted apart.
+const onlyRepository = process.env.RENOVATE_ONLY_REPOSITORY;
+if (onlyRepository) {
+  module.exports.repositories = module.exports.repositories.filter(
+    (entry) =>
+      (typeof entry === 'string' ? entry : entry.repository) ===
+      onlyRepository,
+  );
+  if (module.exports.repositories.length === 0) {
+    throw new Error(
+      `RENOVATE_ONLY_REPOSITORY names ${onlyRepository}, which is not in the repositories list`,
+    );
+  }
+}

@@ -96,7 +96,11 @@ jobs:
           RENOVATE_DRY_RUN: full
 
           # Overrides the repositories list in config.js, which is the whole
-          # managed set and mostly unreadable with this token.
+          # managed set and mostly unreadable with this token. A bare name is
+          # right here, because kanso-labs/renovate's entry carries no
+          # settings; renovate.yaml narrows through RENOVATE_ONLY_REPOSITORY
+          # instead, so that an object entry such as kanso-labs/brand's keeps
+          # its settings.
           #
           # Renovate does not document whether the environment outranks a
           # configuration file, so this is relied on only because getting it

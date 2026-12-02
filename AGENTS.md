@@ -242,6 +242,14 @@ package rule, and package rules beat every top-level value; `force` is
 re-spread after each one. Do not turn the entry back into a plain name, and do
 not move the override to the top level, where it would reach every repository.
 
+**A run narrowed to one repository has to keep that repository's entry.**
+`RENOVATE_REPOSITORIES` replaces the list with bare names, so a brand run
+narrowed through it — which is what brand's own `@renovate` commands start —
+would drop the `force` and automerge after all. `renovate.yaml` therefore sets
+`RENOVATE_ONLY_REPOSITORY`, and `config.js` filters its own list by it.
+`validate.yaml` can keep `RENOVATE_REPOSITORIES`, because the entry it narrows
+to, `kanso-labs/renovate`, is a plain name.
+
 **`requireConfig: 'optional'` is required alongside `onboarding: false`.**
 Without it, repositories that ship no `renovate.json` are skipped rather than
 picking up the defaults in `config.js` — which is most of the managed set.

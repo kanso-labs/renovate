@@ -170,10 +170,15 @@ jobs:
           # GH_ because GitHub refuses one that starts GITHUB_. Unset, it
           # resolves to an empty string and config.js adds no rule.
           RENOVATE_PACKAGES_TOKEN: ${{ secrets.GH_PACKAGES_TOKEN }}
-          # Replaces the repositories list in config.js with the one repository
-          # the step above accepted, the way the dry run in validate.yaml
-          # narrows itself to this repository. Taken from that step's output
-          # rather than from the input, so only a checked name can reach it.
-          # Empty when no repository was requested, and Renovate skips empty
-          # environment variables, so config.js's list stands.
-          RENOVATE_REPOSITORIES: ${{ steps.scope.outputs.repository }}
+          # Narrows the repositories list in config.js to the one repository
+          # the step above accepted. config.js filters its own list by it,
+          # rather than this setting RENOVATE_REPOSITORIES the way validate.yaml
+          # does, because that variable replaces the list with a bare name and
+          # drops whatever an object entry carries: kanso-labs/brand's entry
+          # is what keeps it from automerging. The name says neither GITHUB nor
+          # a datasource, so Renovate does not read it as a host rule, and it
+          # is no Renovate option either. Taken from that step's output rather
+          # than from the input, so only a checked name can reach it. Empty
+          # when no repository was requested, and config.js leaves the list
+          # whole.
+          RENOVATE_ONLY_REPOSITORY: ${{ steps.scope.outputs.repository }}
