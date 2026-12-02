@@ -99,8 +99,8 @@ jobs:
           # managed set and mostly unreadable with this token. A bare name is
           # right here, because kanso-labs/renovate's entry carries no
           # settings; renovate.yaml narrows through RENOVATE_ONLY_REPOSITORY
-          # instead, so that an object entry such as kanso-labs/brand's keeps
-          # its settings.
+          # instead, so that an object entry, when one carries settings of
+          # its own, keeps them.
           #
           # Renovate does not document whether the environment outranks a
           # configuration file, so this is relied on only because getting it

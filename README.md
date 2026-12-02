@@ -79,7 +79,7 @@ get wrong:
 | [`renovate.json`](renovate.json) | This repository only | How this repository's own workflows get updated |
 
 A managed repository may also ship its own config, usually
-`.github/renovate.json`, and fifteen of the seventeen do. That file is merged over the
+`.github/renovate.json`, and fourteen of the sixteen do. That file is merged over the
 defaults in `config.js`, and for list-valued settings such as `extends` it
 **replaces** rather than appends — so a repository with its own config should
 restate the presets it needs (`config:recommended` in particular) instead of
@@ -94,7 +94,7 @@ Anything that has to hold everywhere goes in the organization's shared preset,
 referenced as `local>kanso-labs/.github:renovate-config`. Both `config.js` and
 each repository's own config extend it, after `config:recommended` so that its
 values win — the first reference covers the repositories shipping no config,
-the second covers the fifteen that do.
+the second covers the fourteen that do.
 
 | Where the setting lives | Reaches |
 | --- | --- |
@@ -106,11 +106,9 @@ the second covers the fifteen that do.
 repositories from here instead. At the top level it is deliberately unused: it
 is applied after a repository's own config, so it would remove that
 repository's ability to ask for something different when it has a reason to.
-The one exception is scoped to a single repository: `kanso-labs/brand`'s entry
-in `repositories` forces `automerge: false`, because brand takes no commit the
-owner has not approved. Its pull requests are opened as usual and wait for
-the owner, even for the minors, patches and lock file maintenance the shared
-preset automerges everywhere else.
+A `force` can instead be scoped to a single repository, by making that
+repository's entry in `repositories` an object that carries it; no entry does
+today.
 
 Because `config.js` sets `onboarding: false` with `requireConfig: 'optional'`, a
 repository does not need any config file of its own and will never receive an
@@ -134,8 +132,6 @@ Currently managed:
 - `kanso-labs/actions` — the shared workflows and actions; listing it is
   also what keeps its own self-reference current
 - `kanso-labs/actions-runners` — the organization's self-hosted runners
-- `kanso-labs/brand` — the brand's assets, shown at design.kansolabs.org/brand;
-  nothing automerges, because every commit there waits for the owner's approval
 - `kanso-labs/daily`
 - `kanso-labs/daily-core`
 - `kanso-labs/design` — the design.kansolabs.org design system site
