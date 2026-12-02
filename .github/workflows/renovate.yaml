@@ -82,7 +82,9 @@ jobs:
       # could read as a workflow command of its own; nothing that fails it is
       # ever echoed. The list is read with sed rather than by loading
       # config.js, so the check needs nothing the runner might not have; a
-      # list it cannot parse comes back empty and fails closed.
+      # list it cannot parse comes back empty and fails closed. It takes a
+      # plain entry's name and an object entry's `repository:` line, which is
+      # how kanso-labs/brand carries the settings that apply to it alone.
       #
       # It is the list on the ref being run, which is main unless the dispatch
       # names another. That makes it a guard on what a caller passes, such as
@@ -108,7 +110,7 @@ jobs:
             exit 1
           fi
 
-          listed=$(sed -n "/^  repositories: \[/,/^  \],/s/^    '\([^']*\)',\$/\1/p" config.js)
+          listed=$(sed -n "/^  repositories: \[/,/^  \],/{s/^    '\([^']*\)',\$/\1/p;s/^      repository: '\([^']*\)',\$/\1/p;}" config.js)
           if [[ -z "${listed}" ]]; then
             echo "::error::Could not read the repositories list in config.js, so \"${REQUESTED}\" cannot be checked against it."
             exit 1

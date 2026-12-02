@@ -144,7 +144,8 @@ that can wait.
 **The `repository` input is checked against `config.js` by reading its text,
 not by loading it.** `renovate.yaml` takes the lines between `  repositories: [`
 and `  ],` that look like `    'owner/name',` — two-space and four-space
-indents, single quotes, a trailing comma. Reformat the list and every run
+indents, single quotes, a trailing comma — or, inside an object entry, like
+`      repository: 'owner/name',` at six spaces. Reformat the list and every run
 narrowed to one repository fails closed, as "Could not read the repositories
 list" or, when only some lines changed, "not in the repositories list", while
 the schedule carries on; the comment commands are what narrow a run.
@@ -186,7 +187,7 @@ itself rather than inheriting it, and it is the reason the shared preset exists
 — see the trap below.
 
 **Turning something off in `config.js` does not turn it off anywhere that
-extends a preset turning it on.** Fourteen of the sixteen managed repositories ship
+extends a preset turning it on.** Fifteen of the seventeen managed repositories ship
 their own config, at `.github/renovate.json` rather than the root, and every
 one of them extends `config:recommended` — which is merged over the global file
 and reinstates whatever it disabled. So a key in `config.js` reaches
@@ -230,8 +231,16 @@ them passes every check and surfaces on the next scheduled run, as a config
 error raised on that repository rather than as a red run here.
 
 `force` in `config.js` overrides the repositories from here instead, because
-`mergeChildConfig` spreads it last. It is deliberately unused: it would take
-away a repository's ability to differ when it has a reason to.
+`mergeChildConfig` spreads it last. At the top level it is deliberately unused:
+it would take away a repository's ability to differ when it has a reason to.
+
+**`kanso-labs/brand` is the one exception, and it must never automerge.** Every
+commit to brand needs the owner's approval, so its `repositories` entry is an
+object that forces `automerge: false` for brand alone. A plain
+`automerge: false` would not hold: the shared preset's automerge rule is a
+package rule, and package rules beat every top-level value; `force` is
+re-spread after each one. Do not turn the entry back into a plain name, and do
+not move the override to the top level, where it would reach every repository.
 
 **`requireConfig: 'optional'` is required alongside `onboarding: false`.**
 Without it, repositories that ship no `renovate.json` are skipped rather than
