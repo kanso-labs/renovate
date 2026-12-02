@@ -25,9 +25,9 @@ module.exports = {
   // in this file, and almost nothing is left here that is not about running
   // the runner itself. A key written here reaches only `kanso-labs/.github` and
   // `kanso-labs/docs`, the two managed repositories with no config of their
-  // own: the other fifteen ship one, that config is merged over this file, and
+  // own: the other fourteen ship one, that config is merged over this file, and
   // every one of them re-extends `config:recommended` — which reinstates
-  // whatever was disabled here. Those fifteen extend the shared preset too,
+  // whatever was disabled here. Those fourteen extend the shared preset too,
   // which is the other half of the arrangement.
   //
   // `prConcurrentLimit`, `prHourlyLimit`, `rebaseWhen`, `recreateWhen` and the
@@ -39,8 +39,9 @@ module.exports = {
   // A top-level `force` block would override them from this file instead, and
   // is deliberately not used: it is applied after a repository's own config,
   // so it would also take away that repository's ability to differ when it has
-  // a reason to. The one `force` here is scoped to a single entry of
-  // `repositories` below, where taking that ability away is the point.
+  // a reason to. A `force` that has to hold for one repository goes on that
+  // repository's entry in `repositories` below, which then becomes an object,
+  // so that taking the ability away reaches it alone.
   extends: [
     'config:recommended',
     'local>kanso-labs/.github:renovate-config',
@@ -124,34 +125,6 @@ module.exports = {
     'kanso-labs/.github',
     'kanso-labs/actions',
     'kanso-labs/actions-runners',
-    // kanso-labs/brand takes no commit the owner has not approved, and a
-    // merge to its main is one. Renovate opens its pull requests as usual, but
-    // none of them automerges.
-    //
-    // A plain `automerge: false` cannot do that from here. brand ships its
-    // own `.github/renovate.json`, which extends the shared preset, and the
-    // preset's rule automerging minors, patches and lock file maintenance is a
-    // package rule: package rules are applied per update, after every
-    // top-level value, so it would win over this file and over brand's own
-    // top level alike. Brand's config is the place that could restate it, and
-    // a change there is itself a commit to approve.
-    //
-    // `force` is what wins. `mergeChildConfig` spreads it over the result of
-    // every merge, the application of each package rule included, so nothing
-    // a preset or brand's own config says can turn automerge back on. Set on
-    // this entry rather than at the top level, it reaches brand alone, which
-    // leaves every other repository free to differ as the comment at the top
-    // of this file asks. It also keeps brand's pull requests from merging
-    // themselves through GitHub's native auto-merge, which Renovate only turns
-    // on for an update it would automerge.
-    //
-    // Lift it only on the owner's say-so, by putting the plain name back.
-    {
-      force: {
-        automerge: false,
-      },
-      repository: 'kanso-labs/brand',
-    },
     'kanso-labs/daily',
     'kanso-labs/daily-core',
     'kanso-labs/design',
@@ -177,10 +150,10 @@ module.exports = {
 // the `@renovate` comment commands ask for, keeps that repository's entry
 // rather than replacing the list. Setting RENOVATE_REPOSITORIES would replace
 // it with a bare name, and a bare name carries none of the settings an object
-// entry holds: kanso-labs/brand, narrowed that way, would lose the `force` that
-// keeps it from automerging, on exactly the runs its own comment commands
-// start. So renovate.yaml hands over the name it checked, and the list filters
-// itself here.
+// entry holds: a repository whose entry carries a `force`, narrowed that way,
+// would lose it on exactly the runs its own comment commands start. So
+// renovate.yaml hands over the name it checked, and the list filters itself
+// here.
 //
 // The list above stays a literal, because renovate.yaml reads it as text.
 // A name that matches nothing stops the run instead of running none: the
