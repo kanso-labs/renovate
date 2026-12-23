@@ -25,9 +25,9 @@ module.exports = {
   // in this file, and almost nothing is left here that is not about running
   // the runner itself. A key written here reaches only `kanso-labs/.github` and
   // `kanso-labs/docs`, the two managed repositories with no config of their
-  // own: the other fourteen ship one, that config is merged over this file, and
+  // own: the other fifteen ship one, that config is merged over this file, and
   // every one of them re-extends `config:recommended` — which reinstates
-  // whatever was disabled here. Those fourteen extend the shared preset too,
+  // whatever was disabled here. Those fifteen extend the shared preset too,
   // which is the other half of the arrangement.
   //
   // `prConcurrentLimit`, `prHourlyLimit`, `rebaseWhen`, `recreateWhen` and the
@@ -131,6 +131,7 @@ module.exports = {
     'kanso-labs/docs',
     'kanso-labs/home-assistant-applications',
     'kanso-labs/home-assistant-robot-vacuum-map',
+    'kanso-labs/home-assistant-smart-tv',
     'kanso-labs/kanso-labs.github.io',
     'kanso-labs/kanso-ui',
     'kanso-labs/kanso-ui-core',
